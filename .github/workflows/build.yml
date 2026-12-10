@@ -19,16 +19,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Download API JAR
-        run: |
-          API_URL=$(python3 -c "import urllib.request, json; d=json.loads(urllib.request.urlopen('https://papermc.io').read()); print(d['items'][0]['downloadUrl'])")
-          curl -L "$API_URL" -o paper-api.jar
-
-      - name: Build with Maven
-        run: mvn clean package
+      - name: Build with Gradle
+        run: gradle build
 
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: EasyAnvil-Plugin
-          path: target/EasyAnvil-1.0.jar
+          path: build/libs/EasyAnvil-1.0.jar
