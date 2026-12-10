@@ -1,0 +1,5 @@
+name: EasyAnvil
+version: 1.0
+main: com.custom.EasyAnvil
+api-version: '1.13'
+description: Changes the anvil recipe to 3 iron ingots.
